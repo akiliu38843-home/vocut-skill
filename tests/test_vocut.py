@@ -135,6 +135,62 @@ class VoCutTests(unittest.TestCase):
         self.assertIn('alt="版画" src="data:image/png;base64,', self.html())
         self.assertNotIn('id="ridge"', self.html())
 
+    def test_plain_example_reproduces_without_images(self):
+        self.input = EXAMPLES / "评论何时换画面.txt"
+        self.run_cli("-o", self.output)
+        self.assertEqual(self.output.read_bytes(), (EXAMPLES / "plain.html").read_bytes())
+
+    def test_plain_text_cues_preserve_the_authors_words(self):
+        # Take the unannotated copy straight from the public manuscript.
+        draft = "\n".join(line for line in (EXAMPLES / "visual-essay.md").read_text("utf-8").splitlines()
+                          if not line.startswith(("#", "@"))).strip()
+        self.write(draft)
+        self.run_cli()
+        page = self.html()
+        self.assertIn('<strong>白天，</strong>有人举起斧头。', page)
+        self.assertIn('<strong>夜里，</strong>船上的人没动手。', page)
+        self.assertIn('那个“<mark>方</mark>”字', page)
+        self.assertIn('<h2>敲一块石头能听见响，可要是没人敲呢？</h2>', page)
+        self.assertIn('<strong>这里请</strong>他回头读一个字。', page)
+        self.assertNotIn('<blockquote>', page)
+        self.assertNotIn('<aside>', page)
+
+    def test_ordered_dates_in_body_only(self):
+        # [SYNTHESIZED] Formatting fixture, no historical assertions.
+        dates = "2000 年，A。到了 2001 年，B。"
+        for text in (dates, "## A & B\n@焦点 A / B\n" + dates,
+                     "In 2000, A. In 2001, B."):
+            self.write(text)
+            self.run_cli("--force")
+            self.assertIn("<time>2000</time>", self.html())
+            self.assertIn("<time>2001</time>", self.html())
+            self.assertLess(self.html().index("<time>2000"), self.html().index("<time>2001"))
+        for text in ("## A\n@正文\n" + dates, "## A\n@出处 " + dates + "\nA",
+                     "## A\n@并列 A | B\n" + dates, "2001 年，B。2000 年，A。",
+                     "2000 年，A。B。2001 年，C。", "2000, A. 2001, B."):
+            self.write(text)
+            self.run_cli("--force")
+            self.assertNotIn("<time>", self.html())
+
+    def test_plain_and_directed_cover_art(self):
+        self.write("## 读图\n两种听法")
+        self.run_cli()
+        self.assertNotIn('id="ridge"', self.html())
+        self.assertNotIn('id="lace"', self.html())
+        self.write("@风格 账簿\n## 读图\n两种听法")
+        self.run_cli("--force")
+        self.assertIn('id="lace"', self.html())
+        self.write("@风格 山水\n@风格 账簿\n## 读图\n两种听法")
+        self.assertIn("第 2 行", self.run_cli("--check", success=False).stderr)
+
+    def test_equal_and_ordered_items_are_distinct(self):
+        self.write("## 听水\n@并列 崖脚的石隙 | 江心的石孔\n原文里能找到的是两处声响相互应和。"
+                   "\n## 两次听声\n@先后 举斧敲石 | 乘舟听水\n白天，有人举起斧头。夜里，船上的人没动手。")
+        self.run_cli()
+        self.assertIn('<ul class="group"><li>崖脚的石隙</li><li>江心的石孔</li></ul>', self.html())
+        self.assertIn('<ol class="group"><li>举斧敲石</li><li>乘舟听水</li></ol>', self.html())
+        self.assertNotIn('class="pair"', self.html())
+
     def test_existing_file_and_input_never_silently_overwritten(self):
         self.write("## 回程还有一声\n船绕回两山之间。")
         self.output.write_bytes(b"keep")

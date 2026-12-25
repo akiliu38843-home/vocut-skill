@@ -4,7 +4,9 @@
 
 ![VoCut 封面，谁敲响了石钟山？](examples/cover.png)
 
-## 先看两份作品
+## 同一段讲述，画面可以怎么变
+
+**v0.2.0** 会根据读者此刻要看什么来排整幕。两种听法分开对读，读到苏轼的原句时，让那个“方”字成为重点。再看剪辑手记，封面直接用到文中的截图。
 
 点击下表里的网页，在 GitHub 文件页点 **Download raw file**。下载后用浏览器打开，不用连网，也不用安装播放器。
 
@@ -12,8 +14,9 @@
 | --- | --- | --- |
 | [谁敲响了石钟山？](examples/stone-bell.html) | 从一次敲石讲到一夜听水。看同一篇文章怎样排出对照、原话和两处并存的声音 | [五幕讲稿](skills/vocut/assets/stone-bell.md) |
 | [评论何时换画面？](examples/visual-essay.html) | 看一篇剪辑手记怎样引用上面的画面。点图，再点「原始尺寸」看细节 | [四幕讲稿](examples/visual-essay.md)和[配图](examples/media) |
+| [剪辑手记 · 纯文本直出](examples/plain.html) | 去掉画面提示和配图，看看脚本能从原句里读出什么 | [普通文本](examples/评论何时换画面.txt) |
 
-从封面往下滚，或用「目录」跳到任意一幕。点「演示」后，用屏幕底部的箭头或键盘左右键翻页。按 Esc 回到当前段落。长段落仍可上下滚动。
+从封面往下滚，或用「目录」跳到任意一幕。点「演示」后，用屏幕底部的箭头或键盘左右键翻页。按 Esc 回到当前段落。长段落仍可上下滚动。顶部的动效按钮随时可关，系统开启「减少动态效果」时自动停用。
 
 ## 在 Codex 里安装
 
@@ -39,7 +42,15 @@ $vocut 用「讲稿.md」和「配图」文件夹做一份滚动随笔。
 
 **分享时只发 HTML 文件。** 文字、样式和图片已经装在里面。图片按原文件嵌入，可能带拍摄位置等信息，分享前请确认图片和图注都能公开。继续改稿时留好原稿和配图目录。
 
-![同一座山，两种听法的对照页](examples/media/compare.png)
+| 在岸上敲，还是在舟中听？ | 苏轼正要回去，声音才响起来 |
+| --- | --- |
+| ![敲石和听水并排对读](examples/media/compare.png) | ![回到原句找“方”字](examples/media/quote.png) |
+
+## 怎么选画面
+
+- **直接给普通稿**。用空行分段。脚本保留原句，识别句首或段尾的提问、“过去……现在……”等成对措辞、连续递增的年份、反复出现的句首，以及像“方”字这样的细读。没有明显线索时就用首句带正文。多段写法相似，排版也可能相同。
+- **请 Codex 编排**。可以让它找出要比较的两方、标出说话人和出处、判断哪些条件同时存在。看过可编辑稿再分享，尤其检查对照的左右顺序、引语和年份。
+- **自己指定**。稿首可加 `@风格 山水`、`@风格 放映`、`@风格 账簿` 或 `@风格 书页`。不写时依据题目、署名和配图选择，匹配不到就用文字封面。`@封面` 的图片优先。时间线按原文顺序等距排布，不能用距离读出时长。用 `@先后` 指定顺序，`@并列` 表示同级，`@正文` 保留普通段落。
 
 ## 不用 Codex 也能排版
 
@@ -52,11 +63,14 @@ python3 skills/vocut/scripts/vocut.py skills/vocut/assets/stone-bell.md -o outpu
 # 演示如何把截图一起装进网页
 python3 skills/vocut/scripts/vocut.py examples/visual-essay.md --images examples/media -o output/photos.html
 
+# 试试没有画面提示的同一篇剪辑手记
+python3 skills/vocut/scripts/vocut.py examples/评论何时换画面.txt -o output/plain.html
+
 # 换成自己的稿件
 python3 skills/vocut/scripts/vocut.py "讲稿.md" -o "作品.html"
 ```
 
-命令行按已有段落排版。纯文本用空行分幕，首句放大。想亲自安排画面，用 `#` 写标题、`##` 分幕，每幕放正文和可选的画面提示。支持的是 [Markdown 子集](skills/vocut/references/manuscript.md)，表格和常规 Markdown 图片不会自动转换。
+命令行按已有段落排版。想亲自安排画面，用 `#` 写标题、`##` 分幕，每幕放正文和可选的画面提示。支持的是 [Markdown 子集](skills/vocut/references/manuscript.md)，表格和常规 Markdown 图片不会自动转换。
 
 ```text
 # 谁敲响了石钟山？
@@ -84,8 +98,8 @@ python3 skills/vocut/scripts/vocut.py "讲稿.md" -o "作品.html"
 
 ## 验证与来源
 
-`python3 -m unittest discover -s tests` 会在临时目录复制 Skill，重建两个示例，检查文件覆盖、输入报错和配图边界。可选浏览器回归需要 Node.js、Playwright 和 Chromium。安装后运行 `node tests/browser.cjs` 和 `node tests/browser.cjs examples/visual-essay.html`。可通过 `VOCUT_CHROME` 指向本地 Chrome，通过 `VOCUT_SHOTS` 指定截图目录。使用默认命名时，两个示例的截图请放到不同目录。
+`python3 -m unittest discover -s tests` 会在临时目录复制 Skill，重建三个示例，检查文件覆盖、输入报错和配图边界。可选浏览器回归需要 Node.js、Playwright 和 Chromium。安装后运行 `node tests/browser.cjs`、`node tests/browser.cjs examples/visual-essay.html` 和 `node tests/browser.cjs examples/plain.html`。可通过 `VOCUT_CHROME` 指向本地 Chrome，通过 `VOCUT_SHOTS` 指定截图目录。使用默认命名时，各示例的截图请放到不同目录。
 
-沿用 [VoCut 的排版与动效规范](https://github.com/anzy-renlab-ai/vocut/blob/237d9a72f8507f80a60f18d5c5895d64de464469/docs/research/methodology/00-design-charter.md)。第一份示例是对苏轼[《石钟山记》](https://zh.wikisource.org/wiki/石鐘山記)的个人解读，所引原句见原文第二段。封面版画由内置矢量图绘制，第二份示例使用第一份作品的实际截图。
+沿用 [VoCut 的排版与动效规范](https://github.com/anzy-renlab-ai/vocut/blob/237d9a72f8507f80a60f18d5c5895d64de464469/docs/research/methodology/00-design-charter.md)。第一份示例是对苏轼[《石钟山记》](https://zh.wikisource.org/wiki/石鐘山記)的个人解读，所引原句见原文第二段。山水和天平均由包内矢量图绘制。第二份示例使用第一份作品的实际截图，纯文本示例只取剪辑手记的正文。
 
 [MIT 许可证](LICENSE)

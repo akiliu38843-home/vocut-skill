@@ -1,0 +1,45 @@
+<svg aria-hidden="true" viewBox="0 0 600 600" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <ellipse id="petal" cx="300" cy="300" rx="274" ry="197"/>
+    <g id="rose">
+      <use href="#petal"/><use href="#petal" transform="rotate(3 300 300)"/>
+      <use href="#petal" transform="rotate(6 300 300)"/><use href="#petal" transform="rotate(9 300 300)"/>
+      <use href="#petal" transform="rotate(12 300 300)"/>
+    </g>
+    <g id="lace">
+      <use href="#rose"/><use href="#rose" transform="rotate(15 300 300)"/>
+      <use href="#rose" transform="rotate(30 300 300)"/><use href="#rose" transform="rotate(45 300 300)"/>
+    </g>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path d="M0 0v5" stroke-width="2"/>
+    </pattern>
+    <g id="scale">
+      <path stroke-width="2" d="M300 209C248 210 240 186 182 193Q155 197 146 212Q153 185 182 182C235 174 256 200 300 190" fill="url(#hatch)"/>
+      <path d="M185 178Q168 164 155 179C140 194 168 198 163 182M278 184Q258 185 230 170"/>
+      <circle cx="156" cy="213" r="6" stroke-width="3"/>
+      <path stroke-width="2" d="M156 220L82 370M156 220L230 370M156 220V370"/>
+      <path d="M156 220L119 370M156 220L193 370"/>
+      <path d="M73 371H239Q223 404 156 407Q89 404 73 371Z" fill="url(#hatch)" stroke-width="3"/>
+      <path stroke-width="3" d="M69 365H243M83 386Q156 424 229 386M147 412H165"/>
+      <path d="M85 375H227M156 414l-5 6 5 7 5-7Z"/>
+    </g>
+  </defs>
+  <g opacity=".59" stroke-width=".8">
+    <use href="#lace"/><use href="#lace" transform="rotate(60 300 300)"/><use href="#lace" transform="rotate(120 300 300)"/>
+  </g>
+  <circle cx="300" cy="300" r="288"/>
+  <circle cx="300" cy="300" r="281" stroke-dasharray="1 4" stroke-width="6"/>
+  <circle cx="300" cy="300" r="190"/>
+  <circle cx="300" cy="300" r="182" stroke-dasharray="1 5" stroke-width="6"/>
+  <g stroke-width="2" fill="var(--dark)">
+    <path d="M300 95L286 132L300 161L314 132Z" fill="currentColor"/>
+    <path d="M300 87L279 132L300 173L321 132Z"/>
+    <path d="M292 153H308L316 386H284Z" fill="url(#hatch)"/>
+    <path d="M285 162H315M282 167H318M300 235V380M279 377H321M277 383H323" stroke-width="4"/>
+    <path d="M285 389Q282 430 225 433V444H375V433Q318 430 315 389Z" fill="url(#hatch)"/>
+    <path d="M215 449H385M205 455H395" stroke-width="4"/>
+    <use href="#scale"/><use href="#scale" transform="translate(600) scale(-1 1)"/>
+    <circle cx="300" cy="199" r="30"/><circle cx="300" cy="199" r="24" stroke-dasharray="2 3" stroke-width="4"/>
+    <path d="M300 180L305 194L319 199L305 204L300 218L295 204L281 199L295 194Z" fill="currentColor"/>
+  </g>
+</svg>

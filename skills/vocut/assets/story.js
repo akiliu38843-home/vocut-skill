@@ -11,6 +11,27 @@
   let scheduled = false;
   const number = n => String(n).padStart(2, "0");
 
+  const motion = $("#motion");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let enabled = true;
+  function animate() {
+    const on = enabled && !reduced.matches;
+    document.body.classList.toggle("motion", on);
+    motion.textContent = on ? motion.dataset.on : motion.dataset.off;
+    motion.setAttribute("aria-pressed", String(on));
+    motion.disabled = reduced.matches;
+  }
+  motion.onclick = () => { enabled = !enabled; animate(); };
+  reduced.addEventListener("change", animate);
+  animate();
+
+  // Reuse only embedded evidence. No second copy in the output file.
+  const stills = document.querySelectorAll("figure img");
+  document.querySelectorAll(".reel i").forEach((frame, i) => {
+    if (stills[i]) frame.append(stills[i].cloneNode());
+    else if (stills.length) frame.remove();
+  });
+
   function select(n) {
     if (current === n) return;
     if (current >= 0) {
@@ -18,6 +39,9 @@
       chapters[current].removeAttribute("aria-current");
     }
     current = n;
+    const palette = getComputedStyle(sections[n]);
+    document.body.classList.toggle("night", palette.getPropertyValue("--paper").trim() ===
+      palette.getPropertyValue("--dark").trim());
     sections[n].classList.add("active");
     chapters[n].setAttribute("aria-current", "step");
     $("output").textContent = number(n) + " / " + number(last);
