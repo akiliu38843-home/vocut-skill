@@ -1,0 +1,26 @@
+<svg class="print" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="none">
+  <defs>
+    <clipPath id="round"><circle cx="320" cy="320" r="312"/></clipPath>
+    <path id="ridge" d="M-8 288 Q56 224 136 264 T294 312 C370 312 416 158 540 206 Q584 222 656 168"/>
+    <path id="swell" d="M-12 340 Q108 262 240 360 C320 420 340 400 428 362 S544 256 676 380"/>
+    <path id="tide" d="M-12 478 Q56 548 224 472 T476 470 Q550 536 676 432"/>
+    <g id="back"><use href="#ridge"/><use href="#ridge" y="8"/><use href="#ridge" y="16"/><use href="#ridge" y="24"/></g>
+    <g id="mid"><use href="#swell"/><use href="#swell" y="8"/><use href="#swell" y="16"/><use href="#swell" y="24"/></g>
+    <g id="front"><use href="#tide"/><use href="#tide" y="8"/><use href="#tide" y="16"/><use href="#tide" y="24"/></g>
+  </defs>
+  <g clip-path="url(#round)">
+    <circle cx="264" cy="202" r="154" fill="var(--red)"/>
+    <g stroke="currentColor" stroke-width="2">
+      <path d="M-8 288 Q56 224 136 264 T294 312 C370 312 416 158 540 206 Q584 222 656 168V640H-8Z" fill="var(--paper)" stroke="none"/>
+      <use href="#back"/><use href="#back" y="32"/><use href="#back" y="64"/><use href="#back" y="96"/><use href="#back" y="128"/><use href="#back" y="160"/>
+    </g>
+    <path d="M-12 340 Q108 262 240 360 C320 420 340 400 428 362 S544 256 676 380V640H-12Z" fill="var(--paper)"/>
+    <g stroke="currentColor" stroke-width="4">
+      <use href="#mid"/><use href="#mid" y="32"/><use href="#mid" y="64"/><use href="#mid" y="96"/><use href="#mid" y="128"/><use href="#mid" y="160"/>
+    </g>
+    <path d="M-12 478 Q56 548 224 472 T476 470 Q550 536 676 432V640H-12Z" fill="currentColor"/>
+    <g stroke="var(--paper)" stroke-width="2">
+      <use href="#front"/><use href="#front" y="32"/><use href="#front" y="64"/><use href="#front" y="96"/><use href="#front" y="128"/><use href="#front" y="160"/>
+    </g>
+  </g>
+</svg>

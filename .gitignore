@@ -1,0 +1,17 @@
+# Only share assets intentionally selected for examples.
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+node_modules/
+.env
+.env.*
+*.key
+*.pem
+*.pptx
+*.mp4
+*.zip
+/dist/
+/output/
+/drafts/
